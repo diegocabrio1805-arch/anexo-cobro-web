@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://diegocabrio1805-arch.github.io/cobros/sitemap.xml
+Sitemap: https://diegocabrio1805-arch.github.io/anexo-cobro-web/sitemap.xml
