@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Anexo Cobro Paraguay — Sistema de Préstamos, Control GPS de Cobradores y Tickets Bluetooth</title>
+  <meta name="description" content="Plataforma SaaS web + App Android en Paraguay para prestamistas, casas de crédito y financieras: eliminá fugas de efectivo en la calle con GPS obligatorio en vivo, tickets térmicos Bluetooth 58mm sin señal, pagarés firmados en pantalla y caja real.">
+  <meta name="theme-color" content="#0B251E">
+  <link rel="canonical" href="https://diegocabrio1805-arch.github.io/cobros/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PY">
+  <meta property="og:site_name" content="Anexo Cobro">
+  <meta property="og:title" content="Anexo Cobro — Blindá tu Caja y Auditá tus Cobradores por GPS en Paraguay">
+  <meta property="og:description" content="Cobrá en 2 toques sin internet, imprimí recibos Bluetooth 58mm, detectá paradas >20 min por GPS y cerrá caja en segundos. Probá 15 días gratis.">
+  <meta property="og:image" content="./assets/images/screen-dashboard-pagare.jpg">
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./assets/styles.css?v=6">
+
+  <!-- Schema JSON-LD: SoftwareApplication + FAQPage sincronizado con las 12 preguntas reales -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Anexo Cobro",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web, Android",
+        "softwareVersion": "6.9.12-STABLE",
+        "description": "Plataforma web SaaS multi-tenant + APK Android para gestión de préstamos en Guaraníes, cobranza en campo 100% offline, caja en tiempo real, auditoría GPS obligatoria de cobradores, impresión térmica de recibos por Bluetooth 58mm/80mm, pagarés digitales e importación Excel con IA.",
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "0",
+          "highPrice": "180000",
+          "priceCurrency": "PYG",
+          "offerCount": "3"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo funciona el control de cobradores por GPS en tiempo real y qué pasa si apagan su ubicación?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Activás GPS Obligatorio por cobrador desde gerencia: si apaga la ubicación, LocationEnforcer bloquea su pantalla de cobro hasta encenderla. El mapa satelital en vivo muestra ruta, cobros, No Pagos y alerta automática de paradas mayores a 20 minutos." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿La aplicación Android funciona en zonas de Paraguay con poca o nula señal?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Opera 100% Offline-First sobre base local blindada (incluyendo inicio de sesión sin señal y más de 4 horas sin red) y sincroniza en 4 segundos con Sincro Turbo." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué impresoras térmicas Bluetooth sirven en la calle?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Cualquier impresora portátil ESC/POS Bluetooth de 58 mm u 80 mm, con Connection Keeper cada 5 segundos para evitar desconexiones, cola de 10 tickets y conversión limpia a Gs." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Maneja cuotas diarias, semanales, quincenales y mensuales saltando feriados de Paraguay?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Soporta Diaria (L–S), Diaria (L–V), Semanal, Quincenal y Mensual con feriados nacionales automáticos de Paraguay y feriados por préstamo." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué pasa si alguien borra un cobro ya registrado?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Queda grabado de forma inborrable en el Historial de Pagos Eliminados del Dashboard y en reporte PDF con usuario, cliente, fecha, hora y monto." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuánto cuesta Anexo Cobro en Guaraníes?",
+            "acceptedAnswer": { "@type": "Answer", "text": "15 días de Demo Gratis sin tarjeta. Planes anuales desde Gs. 80.000/mes (1 Ruta) y Gs. 180.000/mes (Sucursal hasta 5 Rutas), sin comisiones por cobro." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo migro mi cartera desde Excel sin frenar la cobranza?",
+            "acceptedAnswer": { "@type": "Answer", "text": "El Importador con IA detecta las columnas de tu Excel, conserva saldos abonados sin duplicar clientes e incluye botón Deshacer última importación en 1 clic." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Genera Pagarés a la Orden con firma digital?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. El cliente firma con el dedo en pantalla y el sistema emite el pagaré con montos en letras en formato A4, Oficio o térmico 58 mm." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Mis datos de clientes están seguros en la nube?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí, mediante aislamiento estricto por sucursal (RLS), cifrado en tránsito y exportación completa a Excel/PDF en cualquier momento." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Corre bien en celulares Android económicos?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí, cada cobrador descarga solo su ruta asignada y la APK optimiza recursos para manejar 300 a 500 clientes activos sin lentitud." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Calcula caja real en vivo, gastos y comisiones?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí, cruza cobros, renovaciones, planilla de gastos tipo Excel y Libro de Comisiones con escalas según mora." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo pido la Demo Gratis de 15 días?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Escribiendo por WhatsApp al +595 981 874 120 sin tarjeta de crédito." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link cb-btn cb-btn--primary">Saltar al contenido principal</a>
+
+  <!-- CABECERA STICKY -->
+  <header class="site-header">
+    <div class="cb-container site-header__inner">
+      <a href="./index.html" class="cb-brand" aria-label="Anexo Cobro — Inicio">
+        <img src="./assets/images/app_icon.png" alt="Logo Anexo Cobro" width="38" height="38" class="cb-brand__logo">
+        <span class="cb-brand__text">
+          <span class="cb-brand__title">ANEXO <span>COBRO</span></span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="./index.html" class="cb-nav-link" aria-current="page" data-i18n="nav.home">Inicio</a>
+        <a href="#como-funciona" class="cb-nav-link">3 Pasos</a>
+        <a href="#auditoria-ia" class="cb-nav-link" data-i18n="nav.ai">Auditoría IA</a>
+        <a href="#video-radar" class="cb-nav-link" data-i18n="nav.radar">Radar GPS</a>
+        <a href="./planes.html" class="cb-nav-link" data-i18n="nav.plans">Planes</a>
+        <a href="./descargas.html" class="cb-nav-link" data-i18n="nav.download">Descargar APK</a>
+        <a href="#faq-paraguay" class="cb-nav-link" data-i18n="nav.faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Selector de idioma">
+          <button type="button" class="lang-btn is-active" data-lang-btn="es" title="Español">ES</button>
+          <button type="button" class="lang-btn" data-lang-btn="pt" title="Português">PT</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="fr" title="Français">FR</button>
+        </div>
+        <a href="https://diegocabrio1805-arch.github.io/cobros/" target="_blank" rel="noopener noreferrer" class="cb-btn cb-btn--secondary hide-mobile" data-i18n="nav.webapp">
+          Abrir App Web
+        </a>
+        <a href="./planes.html" class="cb-btn cb-btn--primary" data-i18n="nav.demo">
+          Ver Planes y Demo
+        </a>
+        <button type="button" class="mobile-menu-btn" data-mobile-open aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <!-- MENÚ MÓVIL -->
+  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menú móvil">
+    <aside class="mobile-drawer__panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:12px;">
+        <span class="cb-brand__title">ANEXO <span class="text-pen">COBRO</span></span>
+        <button type="button" class="theme-btn" data-mobile-close aria-label="Cerrar menú">✕</button>
+      </div>
+      <ul class="mobile-drawer__links">
+        <li><a href="./index.html" aria-current="page">Inicio</a></li>
+        <li><a href="#como-funciona" data-mobile-close>Cómo Funciona en 3 Pasos</a></li>
+        <li><a href="#video-radar" data-mobile-close>Video &amp; Radar GPS en Vivo</a></li>
+        <li><a href="./control-gps.html">Control de Cobradores por GPS</a></li>
+        <li><a href="./recibos-bluetooth.html">Recibos Térmicos Bluetooth</a></li>
+        <li><a href="./migrar-excel.html">De Excel a la Nube</a></li>
+        <li><a href="./planes.html">Planes y Precios en Gs.</a></li>
+        <li><a href="./descargas.html" data-i18n="nav.download">Descargar APK Android</a></li>
+        <li><a href="#faq-paraguay" data-mobile-close>12 Preguntas Frecuentes</a></li>
+      </ul>
+      <a href="https://wa.me/595981874120?text=%C2%A1Hola!%20Me%20interesa%20solicitar%20la%20demo%20gratuita%20por%2015%20d%C3%ADas%20del%20sistema%20Anexo%20Cobro." target="_blank" rel="noopener noreferrer" class="cb-btn cb-btn--whatsapp" style="width:100%;">
+        Pedir Demo 15 Días
+      </a>
+    </aside>
+  </div>
+
+  <main id="main-content">
+    <!-- 1. HERO PRINCIPAL OPTIMIZADO (QUÉ ES + QUÉ PROBLEMAS RESUELVE EN PARAGUAY) -->
+    <section class="cb-ink cb-section" style="padding-block: clamp(44px, 6vw, 84px); border-bottom: 2px solid var(--border-strong);">
+      <div class="cb-container hero-split">
+        <div>
+          <p class="cb-meta" style="color:#6EE7B7;margin-bottom:12px;" data-i18n="home.kicker">Plataforma SaaS + App Android · Auditoría IA · 4 Idiomas (ES · PT · EN · FR)</p>
+          <h1 class="cb-display" data-i18n="home.title">Eliminá fugas de efectivo y <span class="cb-underline">auditá con IA</span> a cada cobrador y tu cartera</h1>
+          <p class="cb-lead" style="margin-bottom:20px;" data-i18n="home.lead">
+            <strong>Anexo Cobro</strong> evalúa automáticamente de 0 a 100 a cada rutero, detecta clientes con 6+ días sin visita, analiza el riesgo de toda tu cartera con IA, bloquea el celular si apagan el GPS e imprime en 58mm sin señal.
+          </p>
+
+          <!-- Bloques de problemas resueltos / métricas verificables -->
+          <div style="display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-left:3px solid #34D399;background:rgba(0,0,0,0.24);margin-bottom:24px;">
+            <div style="padding:10px 16px;border-right:1px solid var(--border);">
+              <strong class="cb-figure" style="display:block;font-size:1.15rem;color:#FFFFFF;">0 Fugas</strong>
+              <span style="font-size:11px;color:var(--text-subtle);">GPS obligatorio + Eliminados</span>
+            </div>
+            <div style="padding:10px 16px;border-right:1px solid var(--border);">
+              <strong class="cb-figure" style="display:block;font-size:1.15rem;color:#34D399;">100% Offline</strong>
+              <span style="font-size:11px;color:var(--text-subtle);">Sincro Turbo en 4 seg</span>
+            </div>
+            <div style="padding:10px 16px;">
+              <strong class="cb-figure" style="display:block;font-size:1.15rem;color:#FFFFFF;">15 Días Gratis</strong>
+              <span style="font-size:11px;color:var(--text-subtle);">En Gs. · Sin tarjeta</span>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+            <a href="https://wa.me/595981874120?text=%C2%A1Hola!%20Me%20interesa%20solicitar%20la%20demo%20gratuita%20por%2015%20d%C3%ADas%20del%20sistema%20Anexo%20Cobro." target="_blank" rel="noopener noreferrer" class="cb-btn cb-btn--primary">
+              Solicitar Demo Gratis 15 Días
+            </a>
+            <a href="./planes.html" class="cb-btn cb-btn--secondary">
+              Ver Planes en Guaraníes →
+            </a>
+            <a href="#recurso-gratuito" class="cb-btn cb-btn--secondary">
+              Plantilla Excel Gratis
+            </a>
+          </div>
+
+          <p style="margin:0;font-size:var(--text-xs);color:var(--text-subtle);border-left:2px solid var(--border-strong);padding-left:10px;max-width:54ch;">
+            Anexo Cobro no otorga créditos ni presta dinero. Es software tecnológico de gestión de cartera y auditoría GPS para préstamos otorgados con capital propio.
+          </p>
+        </div>
+
+        <!-- Composición Celular + Impresora Térmica 58mm interactiva -->
+        <div style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));align-items:center;">
+          <div class="cb-phone" style="max-width:250px;">
+            <div class="cb-phone__screen">
+              <img src="./assets/images/screen-ruta-movil.jpg" alt="App móvil Android de Anexo Cobro mostrando Ruta Móvil Activa en Guaraníes" width="250" height="444" loading="eager">
+            </div>
+          </div>
+
+          <div class="cb-printer-stack">
+            <div class="cb-tp" data-printer title="Tocá la impresora para volver a imprimir el ticket">
+              <span class="cb-tp__window"><span class="cb-tp__roll"></span></span>
+              <div class="cb-tp__meta">
+                <span>58mm · BT Keeper</span>
+                <span style="display:inline-flex;align-items:center;gap:5px;">Impreso ✓ <i class="cb-tp__led"></i></span>
+              </div>
+            </div>
+            <div class="cb-receipt is-printing cb-paper-scope">
+              <p style="text-align:center;margin:0 0 2px;font-weight:800;letter-spacing:0.12em;">ANEXO COBRO</p>
+              <p style="text-align:center;margin:0;font-size:10px;color:#636B65;">Comprobante de Abono · Ruta 01</p>
+              <hr class="cb-perforation" style="margin:8px 0;">
+              <div class="cb-receipt__row"><span>Cliente</span><b>Comercial San Lorenzo</b></div>
+              <div class="cb-receipt__row"><span>Frecuencia</span><b>DIARIA (L - S)</b></div>
+              <div class="cb-receipt__row"><span>Fecha</span><b>26/11/2026 10:42</b></div>
+              <hr class="cb-perforation" style="margin:8px 0;">
+              <div class="cb-receipt__row cb-receipt__row--prev"><span>Saldo Anterior</span><b>Gs. 1.400.000</b></div>
+              <div class="cb-receipt__row cb-receipt__row--paid"><span>Abono Hoy (Efect.)</span><b>Gs. 150.000</b></div>
+              <div class="cb-receipt__row cb-receipt__row--bal"><span>Saldo Actual</span><b>Gs. 1.250.000</b></div>
+              <div style="text-align:center;margin-top:10px;">
+                <span class="cb-stamp cb-stamp--success">AL DÍA ✓</span>
+              </div>
+              <p style="text-align:center;margin:8px 0 0;font-size:10px;color:#636B65;">Consultas: +595 981 874 120</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CÓMO FUNCIONA EN 3 PASOS SIMPLES -->
+    <section id="como-funciona" class="cb-container cb-section" aria-labelledby="pasos-titulo">
+      <div style="max-width:56ch;margin-bottom:var(--space-xl);">
+        <p class="cb-meta" style="margin-bottom:6px;">Cómo funciona en 3 pasos simples</p>
+        <h2 id="pasos-titulo" class="cb-h2">De la planilla desordenada al cierre de caja exacto en el mismo día</h2>
+      </div>
+
+      <div class="cards-grid-3">
+        <article class="cb-sheet" style="padding:22px;display:grid;gap:14px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="cb-stamp cb-stamp--success" style="transform:none;">PASO 01</span>
+            <h3 class="cb-h3">Subís tu Cartera o Creás Ruta</h3>
+          </div>
+          <p style="margin:0;font-size:var(--text-sm);color:var(--text-muted);">
+            Importás tu Excel con IA en minutos. Cada cobrador recibe en su Android solo sus clientes del día con GPS Casa/Negocio y modo 100% offline.
+          </p>
+          <div class="cb-phone" style="max-width:220px;">
+            <div class="cb-phone__screen">
+              <img src="./assets/images/screen-ruta-movil.jpg" alt="Paso 1: Ruta Móvil Activa de Anexo Cobro" width="220" height="390" loading="lazy">
+            </div>
+          </div>
+        </article>
+
+        <article class="cb-sheet" style="padding:22px;display:grid;gap:14px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="cb-stamp cb-stamp--success" style="transform:none;">PASO 02</span>
+            <h3 class="cb-h3">Cobrás e Imprimís en 2 Toques</h3>
+          </div>
+          <p style="margin:0;font-size:var(--text-sm);color:var(--text-muted);">
+            El cobrador marca Efectivo o Transferencia, imprime el ticket térmico 58mm sin desconexiones o envía recibo semaforizado por WhatsApp.
+          </p>
+          <div class="cb-phone" style="max-width:220px;">
+            <div class="cb-phone__screen">
+              <img src="./assets/images/screen-recibo-bt.jpg" alt="Paso 2: Comprobante de pago e impresión Bluetooth 58mm" width="220" height="390" loading="lazy">
+            </div>
+          </div>
+        </article>
+
+        <article class="cb-sheet" style="padding:22px;display:grid;gap:14px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="cb-stamp cb-stamp--success" style="transform:none;">PASO 03</span>
+            <h3 class="cb-h3">Auditás GPS y Cerrás Caja</h3>
+          </div>
+          <p style="margin:0;font-size:var(--text-sm);color:var(--text-muted);">
+            En tu PC o celular ves el recorrido satelital en vivo, paradas &gt;20 min, pagos eliminados, gastos y el efectivo exacto que debe rendir cada ruta.
+          </p>
+          <div class="cb-desktop-frame" style="margin-top:auto;">
+            <div class="cb-desktop-frame__bar">
+              <span class="cb-desktop-frame__dot"></span><span class="cb-desktop-frame__dot"></span><span class="cb-desktop-frame__dot"></span>
+              <span class="cb-desktop-frame__title">Rastreo Satelital en Vivo</span>
+            </div>
+            <div class="cb-desktop-frame__screen">
+              <img src="./assets/images/screen-gps-satelital.jpg" alt="Paso 3: Mapa satelital de auditoría de rutas en Paraguay" width="420" height="236" loading="lazy">
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2.5 VIDEO MOTION: AUDITORÍA IA POR COBRADOR Y CARTERA + 4 IDIOMAS -->
+    <section id="auditoria-ia" class="cb-paper--alt cb-section" aria-labelledby="home-ai-titulo">
+      <div class="cb-container">
+        <div style="max-width:68ch;margin-bottom:var(--space-xl);">
+          <p class="cb-meta" style="color:var(--pen);margin-bottom:8px;" data-i18n="ai.kicker">Nuevo Video Motion · Inteligencia Artificial + Sistema Políglota Real</p>
+          <h2 id="home-ai-titulo" class="cb-h2" data-i18n="ai.title">Auditoría Senior por IA de cada Cobrador, Diagnóstico de Cartera y 4 Idiomas Nativos</h2>
+          <p class="cb-lead" data-i18n="ai.lead">
+            Ningún cobrador puede esconder ausencias ni maquillar atrasos: el motor de Inteligencia Artificial audita rutero por rutero, radiografía la salud de tu cartera de clientes y opera en Español, Portugués, Inglés y Francés.
+          </p>
+        </div>
+
+        <div class="ai-motion-card">
+          <div class="ai-motion-head">
+            <span>🟢 MOTOR IA ACTIVO · COBRADORES (0–100 PTS) · CARTERA DE CLIENTES · ES / PT / EN / FR</span>
+            <span style="color:#FBBF24;">HD Motion Showcase · 14s Loop</span>
+          </div>
+          <div class="ai-motion-screen">
+            <video id="ai-audit-motion-video" src="./assets/video/auditoria_ia_motion.mp4?v=3" poster="./assets/video/auditoria_ia_poster.jpg?v=3" autoplay muted loop playsinline preload="auto"></video>
+          </div>
+          <div class="ai-motion-bar">
+            <div class="ai-scene-pills" role="group" aria-label="Saltar a escena del video">
+              <button type="button" class="ai-scene-btn is-active" data-ai-seek="0">01 · Motor IA</button>
+              <button type="button" class="ai-scene-btn" data-ai-seek="3.25">02 · Auditoría por Cobrador</button>
+              <button type="button" class="ai-scene-btn" data-ai-seek="7.45">03 · Cartera de Clientes</button>
+              <button type="button" class="ai-scene-btn" data-ai-seek="11.25">04 · 4 Idiomas (ES·PT·EN·FR)</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btn-ai-vid-play" class="vid-ctrl-btn">❚❚ Pausar Motion</button>
+              <button type="button" id="btn-ai-vid-mute" class="vid-ctrl-btn">🔇 Activar Sonido</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-grid-3" style="margin-top:var(--space-lg);">
+          <article class="cb-tab-card" style="--tab:#10B981;">
+            <span class="cb-badge cb-badge--success" style="align-self:flex-start;margin-bottom:6px;">0 a 100 Puntos + PDF</span>
+            <h3 class="cb-h3" data-i18n="ai.c1.title">Auditor Senior IA por Cobrador (0–100 pts)</h3>
+            <p style="margin:4px 0 0;font-size:var(--text-sm);color:var(--text-muted);" data-i18n="ai.c1.desc">
+              Evalúa cobertura diaria, semanal y mensual de cada rutero, exige registrar PAGO o NO PAGO, marca en ROJO clientes con 6+ días hábiles sin visita y exporta el dictamen en PDF.
+            </p>
+          </article>
+          <article class="cb-tab-card" style="--tab:#F59E0B;">
+            <span class="cb-badge cb-badge--exclusive" style="align-self:flex-start;margin-bottom:6px;">Insights IA + WhatsApp</span>
+            <h3 class="cb-h3" data-i18n="ai.c2.title">Auditoría IA de Cartera de Clientes</h3>
+            <p style="margin:4px 0 0;font-size:var(--text-sm);color:var(--text-muted);" data-i18n="ai.c2.desc">
+              Analiza préstamos activos, capital en calle, gastos y utilidad proyectada; calcula el Nivel de Riesgo (Bajo/Medio/Alto), segmenta brechas de atención y redacta extractos persuasivos por WhatsApp.
+            </p>
+          </article>
+          <article class="cb-tab-card" style="--tab:#3B82F6;">
+            <span class="cb-badge cb-badge--neutral" style="align-self:flex-start;margin-bottom:6px;">ES · PT · EN · FR</span>
+            <h3 class="cb-h3" data-i18n="ai.c3.title">4 Idiomas Nativos (ES · PT · EN · FR)</h3>
+            <p style="margin:4px 0 0;font-size:var(--text-sm);color:var(--text-muted);" data-i18n="ai.c3.desc">
+              Cambiá en 1 toque el idioma completo de la Web, APK Android, tickets térmicos y reportes PDF. Ideal para Paraguay, frontera con Brasil y operaciones en 36 países con feriados automáticos.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VIDEO EN VIVO + SIMULADOR INTERACTIVO DE RASTREO SATELITAL GPS A 60FPS -->
+    <section id="video-radar" class="cb-ink cb-section" aria-labelledby="home-cinema-titulo">
+      <div class="cb-container">
+        <div style="max-width:62ch;margin-bottom:var(--space-xl);">
+          <p class="cb-meta" style="color:#6EE7B7;margin-bottom:8px;">Experiencia interactiva en vivo</p>
+          <h2 id="home-cinema-titulo" class="cb-h2">Mirá el recorrido en video y probá cómo Anexo Cobro bloquea intentos de apagar el GPS</h2>
+        </div>
+
+        <div class="cinema-grid">
+          <div class="video-phone-wrap">
+            <div class="video-phone">
+              <div class="video-phone__screen">
+                <video id="anexo-promo-video" src="./assets/video/anexo_cobro_presentacion.mp4" poster="./assets/video/poster.png" autoplay muted loop playsinline preload="metadata"></video>
+                <div class="video-controls-bar">
+                  <button type="button" id="btn-vid-play" class="vid-ctrl-btn">❚❚ Pausar</button>
+                  <button type="button" id="btn-vid-mute" class="vid-ctrl-btn">🔇 Activar Audio</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="gps-radar-card">
+              <div class="gps-radar-head">
+                <span id="gps-sim-status">🟢 RUTA 01 EN MOVIMIENTO · GPS OK</span>
+                <span>Recaudado hoy: <strong id="gps-sim-recaudo" style="color:#34D399;">Gs. 2.850.000</strong></span>
+              </div>
+              <div class="gps-canvas-wrap">
+                <canvas id="gps-live-canvas" aria-label="Simulador de ruta GPS en Gran Asunción"></canvas>
+                <div id="gps-lock-overlay" class="gps-lock-overlay">
+                  <span class="cb-badge cb-badge--exclusive" style="background:#FCA5A5;color:#7F1D1D;border-color:#FCA5A5;margin-bottom:10px;">LocationEnforcer Activo</span>
+                  <h3 class="cb-h3" style="color:#FFFFFF;margin-bottom:8px;">PANTALLA DE COBRO BLOQUEADA</h3>
+                  <p style="margin:0 0 16px;font-size:13px;max-width:38ch;color:#FEE2E2;">
+                    Si el cobrador apaga el GPS, la aplicación bloquea las operaciones hasta que vuelva a activar su ubicación real.
+                  </p>
+                  <button type="button" id="btn-sim-unlock" class="cb-btn cb-btn--primary cb-btn--sm">Reactivar GPS del Cobrador ✓</button>
+                </div>
+              </div>
+              <div class="gps-radar-actions">
+                <button type="button" id="btn-sim-gps-off" class="vid-ctrl-btn" style="background:rgba(239,68,68,0.22);color:#FCA5A5;border:1px solid rgba(239,68,68,0.45);">
+                  📵 Simular Apagado de GPS
+                </button>
+                <button type="button" id="btn-sim-idle" class="vid-ctrl-btn" style="background:rgba(245,158,11,0.22);color:#FDE68A;border:1px solid rgba(245,158,11,0.45);">
+                  ⏳ Simular Parada &gt;20 min
+                </button>
+                <a href="./planes.html" class="vid-ctrl-btn" style="margin-left:auto;text-decoration:none;display:inline-flex;align-items:center;">
+                  Comparar Planes en Gs. →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LIBRO MAYOR DE LAS 8 VENTAJAS EXCLUSIVAS + 3 SOLUCIONES DEDICADAS -->
+    <section id="superpoderes" class="cb-paper--alt cb-section" aria-labelledby="super-titulo">
+      <div class="cb-container">
+        <div style="max-width:58ch;margin-bottom:var(--space-xl);">
+          <p class="cb-meta" style="margin-bottom:6px;">Por qué las financieras se pasan a Anexo Cobro</p>
+          <h2 id="super-titulo" class="cb-h2">Ocho controles reales que dejan atrás al cuaderno, al Excel y a las apps básicas</h2>
+        </div>
+
+        <ol class="cb-ledger">
+          <li class="cb-ledger__item">
+            <span class="cb-ledger__num cb-figure">01</span>
+            <div>
+              <h3 class="cb-h3">Rastreo Satelital + Alerta de Inactividad (&gt;20 min)</h3>
+              <p style="margin:6px 0 0;font-size:var(--text-sm);color:var(--text-muted);">Mapa Google Híbrido / Esri en tiempo real con inicio/fin de ruta, kilómetros recorridos, pines de Pago/No Pago y detección de paradas largas.</p>
+            </div>
+          </li>
+          <li class="cb-ledger__item">
+            <span class="cb-ledger__num cb-figure">02</span>
+            <div>
+              <h3 class="cb-h3">GPS Obligatorio por Cobrador</h3>
+              <p style="margin:6px 0 0;font-size:var(--text-sm);color:var(--text-muted);">Activás el candado GPS desde gerencia: si el cobrador apaga la ubicación del teléfono, su pantalla se bloquea hasta reactivarla.</p>
+            </div>
+          </li>
+          <li class="cb-ledger__item">
+            <span class="cb-ledger__num cb-figure">03</span>
+            <div>
+              <h3 class="cb-h3">Historial Inborrable de Pagos Eliminados</h3>
+              <p style="margin:6px 0 0;font-size:var(--text-sm);color:var(--text-muted);">Ningún cobro desaparece en silencio. Cada anulación queda auditada en el Dashboard y en reporte PDF con nombre de usuario, cliente, hora y monto.</p>
+            </div>
+          </li>
+          <li class="cb-ledger__item">
+            <span class="cb-ledger__num cb-figure">04</span>
+            <div>
+              <h3 class="cb-h3">Importación de Excel con IA + Botón Deshacer</h3>
+              <p style="margin:6px 0 0;font-size:var(--text-sm);color:var(--text-muted);">Migrá cientos de clientes desde tu Excel actual con mapeo inteligente por IA, respetando saldos pagados y con reversión instantánea en 1 clic.</p>
+            </div>
+          </li>
+          <li class="cb-ledger__item">
+            <span class="cb-ledger__num cb-figure">05</span>
+            <div>
+              <h3 class="cb-h3">Pagarés a la Orden con Firma Digital en Pantalla</h3>
+              <p style="margin:6px 0 0;font-size:var(--text-sm);color:var(--text-muted);">El cliente firma con el dedo en pantalla. Genera pagarés legales con montos en letras en A4, Oficio o papel térmico de 58 mm.</p>
+            </div>
+          </li>
+          <li class="cb-ledger__item">
+            <span class="cb-ledger__num cb-figure">06</span>
+            <div>
+              <h3 class="cb-h3">Bluetooth Connection Keeper + 21 Campos</h3>
+              <p style="margin:6px 0 0;font-size:var(--text-sm);color:var(--text-muted);">Mantiene despierta la impresora 58/80mm cada 5s, guarda cola de 10 tickets y te deja mostrar u ocultar 21 campos individuales por sucursal.</p>
+            </div>
+          </li>
+          <li class="cb-ledger__item">
+            <span class="cb-ledger__num cb-figure">07</span>
+            <div>
+              <h3 class="cb-h3">Control de Capital Real, Gastos y Comisiones</h3>
+              <p style="margin:6px 0 0;font-size:var(--text-sm);color:var(--text-muted);">Calcula en vivo tu Efectivo Real en Caja, planilla mensual de gastos tipo Excel, combustible diario y liquidación de comisiones con escalas por mora.</p>
+            </div>
+          </li>
+          <li class="cb-ledger__item">
+            <span class="cb-ledger__num cb-figure">08</span>
+            <div>
+              <h3 class="cb-h3">Roles Aislados + Feriados de Paraguay</h3>
+              <p style="margin:6px 0 0;font-size:var(--text-sm);color:var(--text-muted);">Roles estrictos (Administrador, Gerente, Cobrador) aislados por sucursal, omisión automática de domingos/feriados nacionales y penalizaciones sin subir la cuota diaria.</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- 3 Páginas de Casos de Uso Específicos -->
+        <div class="cards-grid-3" style="margin-top:var(--space-xl);">
+          <article class="cb-tab-card" style="--tab: #059669;">
+            <h3 class="cb-h3">Caso 1 · Control de Cobradores por GPS</h3>
+            <p style="margin:0 0 12px;font-size:var(--text-sm);color:var(--text-muted);flex:1;">Cómo auditar recorridos reales, frenar visitas fantasmas y eliminar cobros no rendidos.</p>
+            <a href="./control-gps.html" class="cb-link" style="font-size:var(--text-sm);">Leer guía operativa →</a>
+          </article>
+          <article class="cb-tab-card" style="--tab: #D97706;">
+            <h3 class="cb-h3">Caso 2 · Recibos Térmicos Bluetooth</h3>
+            <p style="margin:0 0 12px;font-size:var(--text-sm);color:var(--text-muted);flex:1;">Cómo imprimir comprobantes de 58mm y pagarés en la calle desde Android sin desconexiones.</p>
+            <a href="./recibos-bluetooth.html" class="cb-link" style="font-size:var(--text-sm);">Leer guía operativa →</a>
+          </article>
+          <article class="cb-tab-card" style="--tab: #2563EB;">
+            <h3 class="cb-h3">Caso 3 · De Excel a la Nube</h3>
+            <p style="margin:0 0 12px;font-size:var(--text-sm);color:var(--text-muted);flex:1;">Cómo pasar tu cartera activa de Excel a Anexo Cobro con IA sin detener la cobranza ni un día.</p>
+            <a href="./migrar-excel.html" class="cb-link" style="font-size:var(--text-sm);">Leer guía operativa →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LEAD MAGNET DESCARGABLE (EMBUDO DE CAPTURA DE LEADS) -->
+    <section id="recurso-gratuito" class="cb-container cb-section" aria-labelledby="home-lm-titulo">
+      <div class="lead-magnet-box">
+        <div>
+          <span class="cb-badge cb-badge--success" style="background:rgba(16,185,129,0.22);color:#A7F3D0;border-color:#34D399;margin-bottom:12px;">Descarga Gratuita para Prestamistas</span>
+          <h2 id="home-lm-titulo" class="cb-h2" style="color:#FFFFFF;margin-bottom:10px;">Descargá gratis nuestra Plantilla de Control de Préstamos y Mora + Guía para evitar fugas en cobranza</h2>
+          <p style="margin:0;color:#CFE0D9;font-size:var(--text-sm);line-height:1.6;">
+            Ordená hoy tus saldos en Guaraníes con nuestra planilla Excel formulada y recibí en tu WhatsApp las 7 reglas de auditoría para evitar pérdidas de caja en ruta.
+          </p>
+        </div>
+
+        <form id="lead-magnet-form" class="cb-sheet cb-paper-scope" style="padding:24px;display:grid;gap:14px;">
+          <div>
+            <label for="lm-name" class="cb-label" style="color:#2D3833;">Nombre o Casa de Crédito *</label>
+            <input type="text" id="lm-name" class="cb-field" style="background:#FBF9F3;color:#101513;" required placeholder="Ej: Financiera Central">
+          </div>
+          <div>
+            <label for="lm-phone" class="cb-label" style="color:#2D3833;">WhatsApp *</label>
+            <input type="tel" id="lm-phone" class="cb-field" style="background:#FBF9F3;color:#101513;" required placeholder="Ej: 0981 874 120">
+          </div>
+          <div>
+            <label for="lm-clients" class="cb-label" style="color:#2D3833;">Cantidad aproximada de clientes activos</label>
+            <select id="lm-clients" class="cb-field" style="background:#FBF9F3;color:#101513;">
+              <option value="Menos de 100 clientes">Menos de 100 clientes</option>
+              <option value="100 a 300 clientes" selected>100 a 300 clientes</option>
+              <option value="300 a 800 clientes">300 a 800 clientes</option>
+              <option value="Más de 800 clientes">Más de 800 clientes</option>
+            </select>
+          </div>
+          <button type="submit" class="cb-btn cb-btn--primary" style="width:100%;">
+            Descargar Plantilla + Guía Gratis →
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. 12 PREGUNTAS FRECUENTES REALES EN HOME -->
+    <section id="faq-paraguay" class="cb-paper--alt cb-section" aria-labelledby="home-faq-titulo">
+      <div class="cb-container">
+        <div style="max-width:60ch;margin-bottom:var(--space-lg);">
+          <p class="cb-meta" style="margin-bottom:6px;">Preguntas frecuentes de dueños de cartera</p>
+          <h2 id="home-faq-titulo" class="cb-h2">Todo sobre cobranza en campo, GPS, Bluetooth y precios en Guaraníes</h2>
+        </div>
+
+        <div class="faq-grid">
+          <details class="cb-accordion" open>
+            <summary><span>1. ¿Cómo controlo a mis cobradores por GPS en tiempo real?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="cb-accordion__panel">Con <strong>GPS Obligatorio</strong> activado, si el cobrador apaga la ubicación se bloquea su pantalla de cobro. En el mapa satelital ves su recorrido en vivo, cobros/no pagos y alertas de paradas mayores a 20 minutos.</div>
+          </details>
+          <details class="cb-accordion" open>
+            <summary><span>2. ¿Qué pasa en compañías o barrios con mala señal de internet?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="cb-accordion__panel">La APK Android funciona 100% Offline-First (incluso login sin red y más de 4 horas desconectado). Al recuperar señal sincroniza sola o en 4 segundos con <strong>Sincro Turbo</strong>.</div>
+          </details>
+          <details class="cb-accordion">
+            <summary><span>3. ¿Cómo imprime tickets por Bluetooth en la calle sin desconectarse?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="cb-accordion__panel">Soporta impresoras portátiles ESC/POS de 58mm y 80mm con <em>Connection Keeper</em> (pulso cada 5s), cola de hasta 10 tickets y conversión limpia a <code>Gs.</code></div>
+          </details>
+          <details class="cb-accordion">
+            <summary><span>4. ¿Sirve para préstamos diarios, semanales, quincenales y mensuales?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="cb-accordion__panel">Sí, maneja las 5 frecuencias (Diaria L–S, Diaria L–V, Semanal, Quincenal y Mensual) descontando automáticamente feriados nacionales de Paraguay.</div>
+          </details>
+          <details class="cb-accordion">
+            <summary><span>5. ¿Cómo sé si borraron un pago después de cobrarle al cliente?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="cb-accordion__panel">Cada anulación queda registrada de forma permanente en la tabla roja <strong>Historial de Pagos Eliminados</strong> del Dashboard y en reporte PDF con usuario, hora y monto.</div>
+          </details>
+          <details class="cb-accordion">
+            <summary><span>6. ¿Cuánto cuestan los planes en Guaraníes?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="cb-accordion__panel">Tenés 15 días gratis sin tarjeta. Luego desde <strong>Gs. 80.000/mes</strong> (1 Ruta anual) y <strong>Gs. 180.000/mes</strong> (Sucursal hasta 5 Rutas), sin comisiones por cobro.</div>
+          </details>
+          <details class="cb-accordion">
+            <summary><span>7. ¿Puedo pasar mi Excel actual sin cargar uno por uno?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="cb-accordion__panel">Sí, el Importador con IA lee tus columnas, respeta los montos ya abonados sin duplicar clientes e incluye botón <strong>Deshacer</strong> en 1 clic.</div>
+          </details>
+          <details class="cb-accordion">
+            <summary><span>8. ¿Emite Pagarés a la Orden firmados en el celular?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="cb-accordion__panel">Sí, el cliente firma con el dedo en pantalla y el pagaré sale con montos en letras en A4, Oficio o papel térmico de 58 mm.</div>
+          </details>
+          <details class="cb-accordion">
+            <summary><span>9. ¿Cómo protege la seguridad y privacidad de mi cartera?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="cb-accordion__panel">Aplica aislamiento estricto por sucursal (RLS), cifrado en la nube y entrega a cada cobrador únicamente sus deudores asignados.</div>
+          </details>
+          <details class="cb-accordion">
+            <summary><span>10. ¿Anda rápido en celulares Android baratos?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="cb-accordion__panel">Sí, la APK nativa es ultraliviana y mueve de 300 a 500 clientes activos por cobrador sin calentar ni colgar equipos básicos.</div>
+          </details>
+          <details class="cb-accordion">
+            <summary><span>11. ¿Calcula caja real, gastos de combustible y comisiones?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="cb-accordion__panel">Sí, consolida Efectivo Real en Caja, planilla mensual de gastos tipo Excel y Libro de Comisiones con descuentos según mora.</div>
+          </details>
+          <details class="cb-accordion">
+            <summary><span>12. ¿Cómo empiezo mi prueba gratis de 15 días?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="cb-accordion__panel">Escribinos por WhatsApp al <strong>+595 981 874 120</strong> y en minutos activamos tu cuenta Gerente + APK Android sin pedir tarjeta.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CIERRE CTA HACIA PLANES Y DEMO -->
+    <section class="cb-container cb-section" aria-labelledby="home-planes-titulo">
+      <div class="hero-split">
+        <div>
+          <p class="cb-meta" style="margin-bottom:6px;">Planes en Guaraníes y USD</p>
+          <h2 id="home-planes-titulo" class="cb-h2">Probá 15 días gratis, sin tarjeta y con tu propia cartera</h2>
+          <p class="cb-lead" style="margin-bottom:22px;">
+            Validá todo el sistema en la calle durante 15 días. Después elegí tu plan desde <strong>Gs. 80.000/mes</strong> para 1 ruta o <strong>Gs. 180.000/mes</strong> para equipos de hasta 5 cobradores.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="./planes.html" class="cb-btn cb-btn--primary">Comparar todos los planes →</a>
+            <a href="https://wa.me/595981874120?text=%C2%A1Hola!%20Me%20interesa%20solicitar%20la%20demo%20gratuita%20por%2015%20d%C3%ADas%20del%20sistema%20Anexo%20Cobro." target="_blank" rel="noopener noreferrer" class="cb-btn cb-btn--whatsapp">Pedir Demo al +595 981 874 120</a>
+          </div>
+        </div>
+
+        <div class="cb-desktop-frame">
+          <div class="cb-desktop-frame__bar">
+            <span class="cb-desktop-frame__dot"></span><span class="cb-desktop-frame__dot"></span><span class="cb-desktop-frame__dot"></span>
+            <span class="cb-desktop-frame__title">ANEXO COBRO · Panel Gerencial y Pagarés</span>
+          </div>
+          <div class="cb-desktop-frame__screen">
+            <img src="./assets/images/screen-dashboard-pagare.jpg" alt="Vista general del Dashboard de Anexo Cobro y generador de pagarés con firma digital" width="680" height="382" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="cb-container">
+      <div class="footer-grid">
+        <div>
+          <a href="./index.html" class="cb-brand" style="margin-bottom:12px;">
+            <img src="./assets/images/app_icon.png" alt="" width="34" height="34" class="cb-brand__logo">
+            <span class="cb-brand__title">ANEXO <span>COBRO</span></span>
+          </a>
+          <p style="margin:0;font-size:var(--text-sm);color:var(--text-muted);max-width:34ch;">
+            Anexo Cobro no otorga créditos ni presta dinero. Es software profesional de gestión de cartera, auditoría GPS e impresión móvil para terceros.
+          </p>
+        </div>
+
+        <nav aria-label="Navegación">
+          <p class="cb-meta" style="margin-bottom:10px;">Secciones</p>
+          <ul class="footer-links">
+            <li><a href="./index.html">Inicio</a></li>
+            <li><a href="./planes.html">Planes y Precios</a></li>
+            <li><a href="./descargas.html">Descargar APK Android</a></li>
+            <li><a href="./planes.html#ticket-interactivo">Simulador Ticket 58mm</a></li>
+            <li><a href="#recurso-gratuito">Plantilla Excel Gratis</a></li>
+            <li><a href="#faq-paraguay">Preguntas Frecuentes</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Casos de Uso">
+          <p class="cb-meta" style="margin-bottom:10px;">Soluciones en Paraguay</p>
+          <ul class="footer-links">
+            <li><a href="./control-gps.html">Control de Cobradores por GPS</a></li>
+            <li><a href="./recibos-bluetooth.html">Recibos Térmicos Bluetooth</a></li>
+            <li><a href="./migrar-excel.html">De Excel a la Nube</a></li>
+            <li><a href="https://diegocabrio1805-arch.github.io/cobros/privacy-policy.html" target="_blank" rel="noopener noreferrer">Política de Privacidad</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <p class="cb-meta" style="margin-bottom:10px;">Contacto Directo</p>
+          <p style="margin:0 0 12px;font-size:var(--text-sm);color:var(--text-muted);">Asunción, Paraguay · +595 981 874 120</p>
+          <a href="https://wa.me/595981874120?text=%C2%A1Hola!%20Me%20interesa%20solicitar%20la%20demo%20gratuita%20por%2015%20d%C3%ADas%20del%20sistema%20Anexo%20Cobro." target="_blank" rel="noopener noreferrer" class="cb-btn cb-btn--whatsapp" style="width:100%;">Hablar por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Anexo Cobro · Sistema de Gestión de Cartera · Asunción, República del Paraguay</span>
+        <span>Soporte directo: +595 981 874 120 · diegocabrio1805@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/595981874120?text=%C2%A1Hola!%20Me%20interesa%20solicitar%20la%20demo%20gratuita%20por%2015%20d%C3%ADas%20del%20sistema%20Anexo%20Cobro." target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Solicitar Demo por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>Demo 15 Días</span>
+  </a>
+
+  <script src="./assets/vendor/gsap.min.js"></script>
+  <script src="./assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="./assets/app.js?v=6"></script>
+</body>
+</html>

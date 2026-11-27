@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Control de Cobradores por GPS en Tiempo Real en Paraguay | Anexo Cobro</title>
+  <meta name="description" content="Auditá rutas de cobranza en Paraguay con GPS Obligatorio, bloqueo de pantalla si apagan la ubicación, alerta de tiempos muertos mayores a 20 minutos e historial de pagos eliminados.">
+  <link rel="canonical" href="https://diegocabrio1805-arch.github.io/cobros/control-gps.html">
+  <meta property="og:title" content="Control de Cobradores por GPS Obligatorio | Anexo Cobro Paraguay">
+  <meta property="og:description" content="Cómo auditar rutas de cobradores en vivo y evitar cobros no rendidos o visitas fantasmas con Anexo Cobro.">
+  <meta property="og:image" content="./assets/images/screen-gps-satelital.jpg">
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./assets/styles.css?v=5">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Control de Cobradores por GPS en Tiempo Real: Cómo evitar cobros no rendidos en Paraguay",
+    "description": "Guía operativa de Anexo Cobro sobre auditoría GPS obligatoria, detección de paradas mayores a 20 minutos y registro inborrable de pagos eliminados.",
+    "author": { "@type": "Organization", "name": "Anexo Cobro" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="cb-container site-header__inner">
+      <a href="./index.html" class="cb-brand">
+        <img src="./assets/images/app_icon.png" alt="Logo Anexo Cobro" width="38" height="38" class="cb-brand__logo">
+        <span class="cb-brand__text">
+          <span class="cb-brand__title">ANEXO <span>COBRO</span></span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="./index.html" class="cb-nav-link">Inicio</a>
+        <a href="./control-gps.html" class="cb-nav-link" aria-current="page">Control GPS</a>
+        <a href="./recibos-bluetooth.html" class="cb-nav-link">Tickets Bluetooth</a>
+        <a href="./migrar-excel.html" class="cb-nav-link">Migrar Excel</a>
+        <a href="./planes.html" class="cb-nav-link">Planes en Gs.</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Selector de idioma">
+          <button type="button" class="lang-btn is-active" data-lang-btn="es">ES</button>
+          <button type="button" class="lang-btn" data-lang-btn="pt">PT</button>
+          <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="fr">FR</button>
+        </div>
+        <a href="https://wa.me/595981874120?text=%C2%A1Hola!%20Quiero%20probar%20el%20Control%20de%20Cobradores%20por%20GPS%20de%20Anexo%20Cobro%20(Demo%2015%20d%C3%ADas)." target="_blank" rel="noopener noreferrer" class="cb-btn cb-btn--primary">Probar GPS 15 Días Gratis</a>
+      </div>
+    </div>
+    <div class="scroll-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <section class="cb-ink cb-section">
+      <div class="cb-container">
+        <nav aria-label="Migas de pan" class="cb-crumbs" style="color:#A9BDB5;">
+          <ol>
+            <li><a href="./index.html" style="color:#6EE7B7;">Inicio</a></li>
+            <li>/</li>
+            <li><span>Control de Cobradores por GPS</span></li>
+          </ol>
+        </nav>
+
+        <div class="hero-split">
+          <div>
+            <span class="cb-badge cb-badge--exclusive" style="color:#FBBF24;margin-bottom:12px;">Caso de Uso 01 · Seguridad en Calle</span>
+            <h1 class="cb-display">Control de Cobradores por GPS: <span class="cb-underline">cero visitas fantasmas</span> y cero cobros ocultos</h1>
+            <p class="cb-lead" style="margin-bottom:22px;">
+              El mayor dolor de un prestamista o casa de crédito en Paraguay es no saber si el cobrador realmente visitó al cliente o si cobró en efectivo y lo anotó recién a la noche. Anexo Cobro blinda la calle con 4 capas de auditoría activa.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <a href="https://wa.me/595981874120?text=%C2%A1Hola!%20Quiero%20activar%20la%20Demo%20de%2015%20d%C3%ADas%20de%20Anexo%20Cobro%20para%20auditar%20mis%20rutas%20por%20GPS." target="_blank" rel="noopener noreferrer" class="cb-btn cb-btn--primary">Activar Demo 15 Días por WhatsApp</a>
+              <a href="./planes.html" class="cb-btn cb-btn--secondary">Ver Planes desde Gs. 80.000 →</a>
+            </div>
+          </div>
+
+          <div>
+            <div class="gps-radar-card">
+              <div class="gps-radar-head">
+                <span id="gps-sim-status">🟢 RUTA 01 EN MOVIMIENTO · GPS OK</span>
+                <span>Recaudado: <strong id="gps-sim-recaudo" style="color:#34D399;">Gs. 2.850.000</strong></span>
+              </div>
+              <div class="gps-canvas-wrap">
+                <canvas id="gps-live-canvas"></canvas>
+                <div id="gps-lock-overlay" class="gps-lock-overlay">
+                  <h3 class="cb-h3" style="color:#FFF;margin-bottom:6px;">GPS OBLIGATORIO: PANTALLA BLOQUEADA</h3>
+                  <p style="margin:0 0 14px;font-size:13px;color:#FEE2E2;">El cobrador no puede operar con la ubicación apagada.</p>
+                  <button type="button" id="btn-sim-unlock" class="cb-btn cb-btn--primary cb-btn--sm">Reactivar GPS ✓</button>
+                </div>
+              </div>
+              <div class="gps-radar-actions">
+                <button type="button" id="btn-sim-gps-off" class="vid-ctrl-btn" style="background:rgba(239,68,68,0.22);color:#FCA5A5;">📵 Probar Bloqueo GPS</button>
+                <button type="button" id="btn-sim-idle" class="vid-ctrl-btn" style="background:rgba(245,158,11,0.22);color:#FDE68A;">⏳ Probar Parada &gt;20 min</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cb-container cb-section">
+      <h2 class="cb-h2" style="margin-bottom:24px;">Las 4 defensas reales contra fugas en cobranza</h2>
+      <div class="cards-grid-3">
+        <article class="cb-tab-card" style="--tab:#059669;">
+          <h3 class="cb-h3">1. Candado LocationEnforcer</h3>
+          <p style="font-size:var(--text-sm);color:var(--text-muted);margin:0;">Activás <strong>GPS Obligatorio</strong> individualmente por cobrador. Si desactiva el GPS en Android, una pantalla roja bloquea la app hasta que vuelva a dar señal real.</p>
+        </article>
+        <article class="cb-tab-card" style="--tab:#D97706;">
+          <h3 class="cb-h3">2. Detección de Tiempos Muertos (&gt;20 min)</h3>
+          <p style="font-size:var(--text-sm);color:var(--text-muted);margin:0;">El mapa satelital (Google Híbrido / Esri) calcula kilómetros recorridos y marca automáticamente dónde y cuánto tiempo estuvo detenido el cobrador sin visitar clientes.</p>
+        </article>
+        <article class="cb-tab-card" style="--tab:#DC2626;">
+          <h3 class="cb-h3">3. Pagos Eliminados + Auditor IA</h3>
+          <p style="font-size:var(--text-sm);color:var(--text-muted);margin:0;">Si intenta cobrar, imprimir el recibo y luego borrar el pago, queda grabado en rojo en el Dashboard. Además el <strong>Auditor Senior IA</strong> califica de 0 a 100 el cumplimiento de la ruta.</p>
+        </article>
+      </div>
+
+      <div class="cb-desktop-frame" style="margin-top:36px;max-width:860px;margin-inline:auto;">
+        <div class="cb-desktop-frame__bar">
+          <span class="cb-desktop-frame__dot"></span><span class="cb-desktop-frame__dot"></span><span class="cb-desktop-frame__dot"></span>
+          <span class="cb-desktop-frame__title">Mapa Satelital Real en Anexo Cobro v6.9.12</span>
+        </div>
+        <div class="cb-desktop-frame__screen">
+          <img src="./assets/images/screen-gps-satelital.jpg" alt="Vista del módulo de Rastreo Satelital en Vivo de Anexo Cobro" width="860" height="484" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="cb-container footer-bottom">
+      <span>© 2026 Anexo Cobro Paraguay · <a href="./index.html" class="cb-link">Inicio</a> · <a href="./planes.html" class="cb-link">Planes</a> · <a href="./recibos-bluetooth.html" class="cb-link">Recibos Bluetooth</a> · <a href="./migrar-excel.html" class="cb-link">Migrar Excel</a></span>
+      <span>WhatsApp Directo: <a href="https://wa.me/595981874120" class="cb-link">+595 981 874 120</a></span>
+    </div>
+  </footer>
+
+  <script src="./assets/vendor/gsap.min.js"></script>
+  <script src="./assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="./assets/app.js?v=5"></script>
+</body>
+</html>
